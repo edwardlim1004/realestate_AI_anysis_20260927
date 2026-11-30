@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUTC": "2026-11-23T03:41:42+00:00",
+  "generatedAtUTC": "2026-11-30T04:10:11+00:00",
   "latestRawPeriod": "2026-Q3",
   "method": {
     "normalization": "expanding historical percentile, minimum 20 quarters",
@@ -899,7 +899,7 @@
           "value": {
             "PIR_LTA": {
               "score": 73.7,
-              "value": 109.7514,
+              "value": 109.8587,
               "sourceKey": "OECD|AHP|HPI_YDH_AVG|USA|Q|2026-Q2",
               "period": "2026-Q2"
             },
@@ -1755,7 +1755,7 @@
             },
             "PTR_LTA": {
               "score": 98.2,
-              "value": 109.4141,
+              "value": 109.4124,
               "sourceKey": "OECD|AHP|HPI_RPI_AVG|JPN|Q|2025-Q4",
               "period": "2025-Q4"
             }
@@ -3658,7 +3658,7 @@
   },
   "update": {
     "startPeriodRequested": "2023-Q1",
-    "insertedOrRevised": 38,
+    "insertedOrRevised": 26,
     "providerWarnings": [],
     "policy": "No file rewrite when official values and generated outputs are unchanged."
   }
