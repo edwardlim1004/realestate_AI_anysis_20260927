@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUTC": "2026-11-30T04:10:11+00:00",
+  "generatedAtUTC": "2026-12-07T04:12:46+00:00",
   "latestRawPeriod": "2026-Q3",
   "method": {
     "normalization": "expanding historical percentile, minimum 20 quarters",
@@ -32,7 +32,7 @@
           "value": {
             "PIR_LTA": {
               "score": 0.9,
-              "value": 47.2402,
+              "value": 47.2233,
               "sourceKey": "OECD|AHP|HPI_YDH_AVG|KOR|Q|2026-Q2",
               "period": "2026-Q2"
             },
@@ -884,28 +884,28 @@
     "USA": {
       "name": "미국",
       "composite": {
-        "score": 41.3,
+        "score": 42.6,
         "state": "GREEN",
         "coverage": "3/4",
-        "latestPeriod": "2026-Q2",
+        "latestPeriod": "2026-Q3",
         "meaning": "유효한 가격평가·신용·모멘텀 역사백분위의 동일가중 평균",
         "warning": "0~100은 위기 또는 폭락 확률이 아니라 해당 국가의 과거 관측치 대비 위험 백분위입니다."
       },
       "tiles": {
         "valuation": {
           "label": "가격평가",
-          "score": 84.1,
+          "score": 83.7,
           "status": "OK",
           "value": {
             "PIR_LTA": {
-              "score": 73.7,
-              "value": 109.8587,
-              "sourceKey": "OECD|AHP|HPI_YDH_AVG|USA|Q|2026-Q2",
-              "period": "2026-Q2"
+              "score": 73.0,
+              "value": 109.3034,
+              "sourceKey": "OECD|AHP|HPI_YDH_AVG|USA|Q|2026-Q3",
+              "period": "2026-Q3"
             },
             "PTR_LTA": {
               "score": 94.4,
-              "value": 130.0204,
+              "value": 129.887,
               "sourceKey": "OECD|AHP|HPI_RPI_AVG|USA|Q|2024-Q4",
               "period": "2024-Q4"
             }
@@ -947,14 +947,14 @@
         },
         "momentum": {
           "label": "실질가격 모멘텀",
-          "score": 18.2,
+          "score": 22.5,
           "status": "OK",
           "value": {
             "REAL_HPI_YOY": {
-              "score": 18.2,
-              "value": -1.4299,
-              "sourceKey": "OECD|AHP|RHP|USA|Q|2026-Q2",
-              "period": "2026-Q2"
+              "score": 22.5,
+              "value": -0.9472,
+              "sourceKey": "OECD|AHP|RHP|USA|Q|2026-Q3",
+              "period": "2026-Q3"
             }
           },
           "meaning": "실질 주택가격 전년동기비가 해당 국가의 과거분포에서 얼마나 높은지 나타냅니다.",
@@ -1643,11 +1643,11 @@
         },
         {
           "period": "2023-Q4",
-          "score": 50.7,
+          "score": 50.3,
           "state": "WATCH",
           "valuation": 89.9,
           "credit": 29.1,
-          "momentum": 33.0
+          "momentum": 32.0
         },
         {
           "period": "2024-Q1",
@@ -1691,9 +1691,9 @@
         },
         {
           "period": "2025-Q2",
-          "score": 42.3,
+          "score": 42.1,
           "state": "GREEN",
-          "valuation": 87.7,
+          "valuation": 87.2,
           "credit": 16.6,
           "momentum": 22.6
         },
@@ -1715,19 +1715,27 @@
         },
         {
           "period": "2026-Q1",
-          "score": 42.3,
+          "score": 42.5,
           "state": "GREEN",
-          "valuation": 85.2,
+          "valuation": 84.8,
           "credit": 21.6,
-          "momentum": 20.2
+          "momentum": 21.1
         },
         {
           "period": "2026-Q2",
-          "score": 41.3,
+          "score": 41.6,
           "state": "GREEN",
           "valuation": 84.1,
           "credit": 21.6,
-          "momentum": 18.2
+          "momentum": 19.1
+        },
+        {
+          "period": "2026-Q3",
+          "score": 42.6,
+          "state": "GREEN",
+          "valuation": 83.7,
+          "credit": 21.6,
+          "momentum": 22.5
         }
       ]
     },
@@ -3479,7 +3487,7 @@
           "value": {
             "REAL_HPI_YOY": {
               "score": 44.4,
-              "value": 1.0777,
+              "value": 1.0818,
               "sourceKey": "OECD|AHP|RHP|CHN|Q|2026-Q3",
               "period": "2026-Q3"
             }
@@ -3658,7 +3666,7 @@
   },
   "update": {
     "startPeriodRequested": "2023-Q1",
-    "insertedOrRevised": 26,
+    "insertedOrRevised": 79,
     "providerWarnings": [],
     "policy": "No file rewrite when official values and generated outputs are unchanged."
   }
