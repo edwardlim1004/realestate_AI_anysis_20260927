@@ -14,8 +14,10 @@ class OpsHealthTests(unittest.TestCase):
             "total_completed_scopes": 51256,
             "total_scopes": 51256,
             "last_run_failures": 0,
+            "last_run_requests": 20,
+            "last_run_success": 20,
         }
-        self.quality = {"status": "REVIEW", "structuralErrors": [], "qualityWarnings": []}
+        self.quality = {"status": "REVIEW", "structuralErrors": [], "qualityWarnings": [], "checkedAtKST": "2026-11-20T08:00:00+09:00"}
         self.today = date(2026, 11, 20)
 
     def test_storage_scope_count_not_semantic_validation(self):
@@ -79,6 +81,31 @@ class OpsHealthTests(unittest.TestCase):
     def test_malformed_run_payload_is_rejected(self):
         with self.assertRaises(ValueError):
             assess(self.status, self.quality, [{"created_at": None}], self.today)
+
+    def test_no_activity_cannot_be_interpreted_as_recovery(self):
+        self.status.update(last_run_requests=0, last_run_success=0)
+        self.quality["checkedAtKST"] = "2026-11-20T08:00:00+09:00"
+        report = assess(self.status, self.quality, [], self.today)
+        self.assertEqual(report["status"], "REVIEW")
+        self.assertTrue(any("NO_ACTIVITY" in x for x in report["warnings"]))
+
+    def test_stale_quality_report_requires_action(self):
+        self.status.update(last_run_requests=20, last_run_success=20)
+        self.quality["checkedAtKST"] = "2026-11-16T08:00:00+09:00"
+        report = assess(self.status, self.quality, [], self.today)
+        self.assertEqual(report["status"], "ACTION_REQUIRED")
+        self.assertTrue(any("quality report is stale" in x for x in report["incidents"]))
+
+    def test_inconsistent_collector_counters_require_action(self):
+        self.status.update(last_run_requests=2, last_run_success=3)
+        self.quality["checkedAtKST"] = "2026-11-20T08:00:00+09:00"
+        report = assess(self.status, self.quality, [], self.today)
+        self.assertIn("Collector execution counters are inconsistent", report["incidents"])
+
+    def test_missing_quality_timestamp_blocks_pass(self):
+        self.status.update(last_run_requests=20, last_run_success=20)
+        report = assess(self.status, self.quality, [], self.today)
+        self.assertEqual(report["status"], "ACTION_REQUIRED")
 
     def test_report_identifies_pinned_main_commit(self):
         report = assess(
