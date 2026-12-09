@@ -108,11 +108,35 @@ def assess(status, quality, runs, today, source_commit=None):
     except (TypeError, ValueError):
         incidents.append("Collector status date unavailable")
 
-    failures = status.get("last_run_failures", 0)
+    failures = status.get("last_run_failures")
+    requests = status.get("last_run_requests")
+    successes = status.get("last_run_success")
     if type(failures) is not int or failures < 0:
         incidents.append("Collector latest failure count missing/invalid")
     elif failures > 0:
         incidents.append(f"Collector latest recorded failures: {failures}")
+    if type(requests) is not int or requests < 0:
+        incidents.append("Collector latest request count missing/invalid")
+    elif requests == 0:
+        # No attempts are not proof that a previously failing scope recovered.
+        warnings.append("NO_ACTIVITY: collector made zero requests; recovery unverified")
+    if type(successes) is not int or successes < 0:
+        incidents.append("Collector latest success count missing/invalid")
+    elif type(requests) is int and type(failures) is int and (
+        successes + failures > requests
+    ):
+        incidents.append("Collector execution counters are inconsistent")
+
+    checked_at = quality.get("checkedAtKST")
+    try:
+        checked_day = datetime.fromisoformat(checked_at).date()
+        quality_age = (today - checked_day).days
+        if quality_age > 2:
+            incidents.append(f"Dashboard quality report is stale ({quality_age} days)")
+        elif quality_age < 0:
+            warnings.append("Dashboard quality report date is in the future")
+    except (TypeError, ValueError, AttributeError):
+        incidents.append("Dashboard quality report timestamp missing/invalid")
 
     structural = quality.get("structuralErrors", [])
     if not isinstance(structural, list):
