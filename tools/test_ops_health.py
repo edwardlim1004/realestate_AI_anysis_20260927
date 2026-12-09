@@ -104,6 +104,7 @@ class OpsHealthTests(unittest.TestCase):
 
     def test_missing_quality_timestamp_blocks_pass(self):
         self.status.update(last_run_requests=20, last_run_success=20)
+        self.quality.pop("checkedAtKST")
         report = assess(self.status, self.quality, [], self.today)
         self.assertEqual(report["status"], "ACTION_REQUIRED")
 
