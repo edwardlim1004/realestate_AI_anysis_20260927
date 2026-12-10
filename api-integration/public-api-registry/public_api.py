@@ -65,9 +65,9 @@ def parse_page(payload):
             if isinstance(wrapper, dict):
                 provider_error(wrapper.get("cmmMsgHeader", {}).get("returnReasonCode"))
                 raise ApiError("INVALID_RESPONSE")
-            response = envelope.get("response")
-            if not isinstance(response, dict):
-                raise ApiError("INVALID_RESPONSE")
+            response = envelope.get("response", envelope)
+            if not isinstance(response, dict) or not {"header", "body"}.issubset(response):
+                raise ApiError("INVALID_JSON_ENVELOPE")
             provider_error(response.get("header", {}).get("resultCode"))
             body = response.get("body")
             if not isinstance(body, dict):
