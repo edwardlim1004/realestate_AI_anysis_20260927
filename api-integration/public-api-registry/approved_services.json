@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "updated_at_kst": "2026-12-10",
+  "services": [
+    {
+      "id": "onbid_property_detail",
+      "agency": "KAMCO",
+      "name": "온비드 부동산 물건상세 조회서비스",
+      "approved_on": "2026-12-10",
+      "expires_on": "2028-12-10",
+      "endpoint_status": "VERIFY_GUIDE"
+    },
+    {
+      "id": "state_property_tender",
+      "agency": "KAMCO",
+      "name": "국유일반재산 입찰대상물건내역 조회서비스",
+      "approved_on": "2026-12-10",
+      "expires_on": "2028-12-10",
+      "endpoint_status": "OFFICIAL_CATALOG",
+      "catalog_url": "https://www.data.go.kr/data/15126370/openapi.do",
+      "base_url": "https://apis.data.go.kr/B010003/kamcoRlcBidTrgtCltr"
+    },
+    {
+      "id": "onbid_regional_stats",
+      "agency": "KAMCO",
+      "name": "온비드 지역별 입찰 통계 조회서비스",
+      "approved_on": "2026-12-10",
+      "expires_on": "2028-12-10",
+      "endpoint_status": "VERIFY_GUIDE"
+    },
+    {
+      "id": "onbid_property_list",
+      "agency": "KAMCO",
+      "name": "온비드 부동산 물건목록 조회서비스",
+      "approved_on": "2026-12-10",
+      "expires_on": "2028-12-10",
+      "endpoint_status": "VERIFY_GUIDE"
+    },
+    {
+      "id": "building_hub",
+      "agency": "MOLIT",
+      "name": "건축HUB 건축물대장정보 서비스",
+      "approved_on": "2026-12-10",
+      "expires_on": "2028-12-10",
+      "endpoint_status": "OFFICIAL_CATALOG",
+      "catalog_url": "https://www.data.go.kr/data/15134735/openapi.do",
+      "base_url": "https://apis.data.go.kr/1613000/BldRgstHubService"
+    },
+    {
+      "id": "multifamily_rent",
+      "agency": "MOLIT",
+      "name": "연립다세대 전월세 실거래가 자료",
+      "approved_on": "2026-12-10",
+      "expires_on": "2028-12-10",
+      "endpoint_status": "VERIFY_GUIDE"
+    },
+    {
+      "id": "multifamily_sale",
+      "agency": "MOLIT",
+      "name": "연립다세대 매매 실거래가 자료",
+      "approved_on": "2026-12-10",
+      "expires_on": "2028-12-10",
+      "endpoint_status": "VERIFY_GUIDE"
+    },
+    {
+      "id": "apartment_sale",
+      "agency": "MOLIT",
+      "name": "아파트 매매 실거래가 자료",
+      "approved_on": "2026-12-09",
+      "expires_on": "2028-12-09",
+      "endpoint_status": "VERIFY_GUIDE"
+    },
+    {
+      "id": "apartment_rent",
+      "agency": "MOLIT",
+      "name": "아파트 전월세 실거래가 자료",
+      "approved_on": "2026-10-04",
+      "expires_on": "2028-10-04",
+      "endpoint_status": "VERIFY_GUIDE"
+    },
+    {
+      "id": "apartment_detail",
+      "agency": "MOLIT",
+      "name": "아파트 매매 실거래가 상세 자료",
+      "approved_on": "2026-09-27",
+      "expires_on": "2028-09-27",
+      "endpoint_status": "VERIFY_GUIDE"
+    }
+  ]
+}
