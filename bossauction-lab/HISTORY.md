@@ -1,5 +1,15 @@
 # BossAuction Lab — 기능 개발·변경 이력 (HISTORY)
 
+## 2026-12-10 — 신규: 온비드 공식 API 읽기 전용 프리뷰 수집기 (검토용)
+
+- **변경 이유:** 승인된 공공데이터포털 온비드 API로부터 실물건 목록을 기존 가상 데이터와 분리해 안전하게 확보하기 위한 첫 단계.
+- **변경 내용:** `api-integration/onbid-preview/`에 `getRlstCltrList2` 수동 호출, 최대 20행, 중복·필수 식별자 검사, 출처·수집시각·결측 보존, 덮어쓰기 방지 JSON 출력 및 오프라인 테스트를 추가.
+- **영향 범위:** 기존 `bossauction-lab/` UI, main, Pages, R2/Drive 원본과 비밀키는 전혀 변경하지 않음. 공식 API 조회/실거래 매칭/권리분석/자동 입찰 모두 아직 미실행·미구현.
+- **검증:** 로컬 오프라인 7개 동등 시나리오 검증; 이번 PR의 GitHub CI 결과는 별도 확인. 라이브 API 호출 미실행.
+- **후속 단계:** 실제 비공개 수동 조회로 스키마 검증 → 정규화된 data contract 및 중복/상태 이력 → 기존 Auction Lab 어댑터 연계 → 사용자 검토. 승인 전 병합·배포 금지.
+- **연관 PR:** 이번 Draft PR (생성 후 번호 기록).
+
+
 > **단일 누적 기록**: 옥션프로그램의 기능 추가·수정·삭제 및 주요 개발 지침 변경을 최신 날짜부터 기록합니다.  
 > 운영 기준: [docs/PROJECT_GUIDELINES.md](docs/PROJECT_GUIDELINES.md) · 코딩 에이전트 지침: [AGENTS.md](AGENTS.md)  
 > 과거 개발분의 상세 복구 기록은 [docs/RECOVERY_STATUS.md](docs/RECOVERY_STATUS.md), [README.md](README.md)에 보존되어 있습니다. 아래 이력은 확인 가능한 변경부터 기록하며, 기록되지 않은 과거 기능을 임의로 발명하지 않습니다.
