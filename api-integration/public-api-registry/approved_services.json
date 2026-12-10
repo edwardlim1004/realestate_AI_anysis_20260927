@@ -34,7 +34,9 @@
       "name": "온비드 부동산 물건목록 조회서비스",
       "approved_on": "2026-12-10",
       "expires_on": "2028-12-10",
-      "endpoint_status": "VERIFY_GUIDE"
+      "endpoint_status": "OFFICIAL_CATALOG",
+      "catalog_url": "https://www.data.go.kr/data/15157207/openapi.do",
+      "base_url": "https://apis.data.go.kr/B010003/OnbidRlstListSrvc2"
     },
     {
       "id": "building_hub",
@@ -60,7 +62,9 @@
       "name": "연립다세대 매매 실거래가 자료",
       "approved_on": "2026-12-10",
       "expires_on": "2028-12-10",
-      "endpoint_status": "VERIFY_GUIDE"
+      "endpoint_status": "OFFICIAL_CATALOG",
+      "catalog_url": "https://www.data.go.kr/data/15126467/openapi.do",
+      "base_url": "https://apis.data.go.kr/1613000/RTMSDataSvcRHTrade2"
     },
     {
       "id": "apartment_sale",
@@ -84,7 +88,9 @@
       "name": "아파트 매매 실거래가 상세 자료",
       "approved_on": "2026-09-27",
       "expires_on": "2028-09-27",
-      "endpoint_status": "VERIFY_GUIDE"
+      "endpoint_status": "OFFICIAL_CATALOG",
+      "catalog_url": "https://www.data.go.kr/data/15126468/openapi.do",
+      "base_url": "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev"
     }
   ]
 }

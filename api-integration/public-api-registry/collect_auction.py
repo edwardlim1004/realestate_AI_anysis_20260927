@@ -131,10 +131,15 @@ def collect_lots(now, key, request):
         except ApiError as error:
             scope[district] = {"status": "error", "reason": error.code}
             continue
+        matching_types = Counter()
         matched = 0
         district_lots = {}
         conflicts = set()
         for row in rows:
+            category = re.sub(r"\s+", "", plain(row.get("cltrUsgSclsCtgrNm")))
+            if not re.fullmatch(r"[가-힣A-Za-z0-9()/·-]{1,34}", category):
+                category = "미확인"
+            matching_types[category] += 1
             reason, lot = normalize_lot(row, district, now)
             if reason:
                 exclusions[reason] += 1
@@ -153,7 +158,8 @@ def collect_lots(now, key, request):
                 matched += 1
         if conflicts:
             exclusions["상충하는 물건·조건"] += len(conflicts)
-        scope[district] = {"status": "partial" if conflicts else "ok", "received": len(rows), "matched": matched}
+        scope[district] = {"status": "partial" if conflicts else "ok", "received": len(rows), "matched": matched,
+                           "categories": dict(sorted(matching_types.items()))}
     if all(value["status"] == "ok" for value in scope.values()):
         status = "ok"
     elif all(value["status"] == "error" for value in scope.values()):
@@ -191,7 +197,7 @@ def normalize_trade(row, month):
 
 def compare_market(now, key, request, lots):
     months = complete_months(now)
-    scope, grouped = {}, {}
+    scope, grouped, summary = {}, {}, []
     for district, code in DISTRICTS.items():
         for kind, endpoint in TRADE_SOURCES.items():
             bucket = {}
@@ -208,7 +214,10 @@ def compare_market(now, key, request, lots):
             by_dong = defaultdict(list)
             for trade in clean:
                 by_dong[trade[0]].append(trade)
-            grouped[district, kind] = (by_dong, all(result["status"] == "ok" for result in bucket.values()))
+            complete = all(result["status"] == "ok" for result in bucket.values())
+            grouped[district, kind] = (by_dong, complete)
+            summary.append({"district": district, "kind": kind, "sampleCount": len(clean),
+                            "monthsComplete": sum(result["status"] == "ok" for result in bucket.values())})
     for lot in lots:
         trades, complete = grouped[lot["district"], lot["type"]]
         current = trades.get(lot["dong"], [])
@@ -224,7 +233,7 @@ def compare_market(now, key, request, lots):
                     "lastContract": max(trade[3] for trade in group),
                 })
         lot["market"] = market
-    return {"months": months, "queries": scope}
+    return {"months": months, "queries": scope, "summary": summary}
 
 
 def make_snapshot(now, onbid_key, molit_key, request=fetch_page):
@@ -251,6 +260,12 @@ def write_results(snapshot, output):
     ]
     for district, result in snapshot["scope"].items():
         lines.append(f"| {district} | {result.get('reason', result['status'])} | {result.get('received', '—')} | {result.get('matched', '—')} |")
+    categories = Counter()
+    for scope in snapshot["scope"].values():
+        categories.update(scope.get("categories", {}))
+    if categories:
+        lines.extend(["", "온비드 응답의 용도 분포"])
+        lines.extend(f"- {category} {count}건" for category, count in categories.most_common())
     if snapshot["exclusions"]:
         lines.extend(["", "선별 제외 사유"])
         lines.extend(f"- {reason} {count}건" for reason, count in sorted(snapshot["exclusions"].items()))

@@ -1,6 +1,6 @@
-# Approved public APIs — registration preparation (2026-12-10)
+# 공공데이터 API 등록 목록과 BossAuction 수집
 
-Ten development-account approvals are inventoried without API keys or personal information. This is **not** proof of successful API connectivity or live auction data.
+개발계정 승인 항목 10종과 실제 호출 확인 상태를 관리합니다. 금회 연동은 온비드 부동산 목록, 국토부 아파트 상세 매매, 연립·다세대 매매입니다.
 
 ## Files
 - `approved_services.json`: names, approval and expiry dates; known catalog service base URLs where directly verified.
@@ -23,4 +23,11 @@ Catalog verification:
 - https://www.data.go.kr/data/15126370/openapi.do (state property service base URL)
 - https://www.data.go.kr/data/15134735/openapi.do (BuildingHUB service base URL)
 
-Both listed URLs are service bases **not confirmed operations**. Eight other precise endpoints are deliberately unfilled pending guide review.
+목록의 URL은 서비스 기본 주소입니다. 실제 작업 주소와 응답 처리는 `public_api.py`에서 관리합니다.
+
+## Actions 실행 결과
+
+- `api-status.json`에 서비스별 조회 상태, 표본 수와 필드명을 기록합니다.
+- `onbid-lots.json`에 서울 4개 구의 공식 수집 상태와 공개 필드, 국토부 실거래 집계를 저장합니다.
+- `bossauction-review.html`은 실행 결과를 담은 단일 HTML입니다. 아티팩트 ZIP을 풀고 파일을 열면 브라우저에서 확인할 수 있습니다.
+- PR #50의 같은 저장소 브랜치 업데이트와 수동 실행을 지원합니다. 결과는 Actions 다운로드 항목으로 제공됩니다.

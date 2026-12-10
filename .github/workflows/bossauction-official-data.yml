@@ -29,17 +29,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Test parser and candidate review offline
+        id: tests
+        run: |
+          python -m unittest discover -s api-integration/public-api-registry -p 'test_*.py' -v
+          npm --prefix bossauction-lab test
       - name: Verify official API access
         env:
           ONBID_SERVICE_KEY: ${{ secrets.ONBID_SERVICE_KEY }}
           MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
         run: python api-integration/public-api-registry/probe_api.py
       - name: Collect scoped lots and comparable transactions
-        if: success() || failure()
+        if: (success() || failure()) && steps.tests.outcome == 'success'
         env:
           ONBID_SERVICE_KEY: ${{ secrets.ONBID_SERVICE_KEY }}
           MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
         run: python api-integration/public-api-registry/collect_auction.py
+      - name: Package review screen
+        if: (success() || failure()) && hashFiles('auction-artifact/onbid-lots.json') != ''
+        run: python api-integration/public-api-registry/build_review_preview.py
       - name: Save collection status
         if: always()
         uses: actions/upload-artifact@v4
