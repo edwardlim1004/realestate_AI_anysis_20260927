@@ -6,3 +6,37 @@
 .sidebar{overflow-y:auto}.sidebar nav a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:39px}.nav-origin{flex:none;border:1px solid #56708b;border-radius:999px;padding:2px 6px;color:#bfd1e5;font-size:9px;font-weight:800}.legacy-bridge{margin:0 clamp(12px,2vw,28px) 14px;padding:12px 14px;display:grid;grid-template-columns:minmax(200px,1.5fr) repeat(4,minmax(118px,auto));align-items:center;gap:8px;background:#e9f4ff;border:1px solid #c8ddf3;border-radius:13px}.legacy-copy{display:grid;gap:4px}.legacy-copy strong{font-size:12px;color:#183c65}.legacy-copy span{font-size:10px;line-height:1.45;color:#627b96}.legacy-bridge>a{min-height:43px;padding:8px 10px;display:grid;align-content:center;gap:3px;border:1px solid #cbdced;border-radius:9px;background:#fff;color:#244c73;text-decoration:none;font-size:11px;font-weight:850}.legacy-bridge>a small{color:#71869d;font-size:9px;font-weight:650}.legacy-bridge>a:hover,.sidebar nav a:hover,.versions a:hover{filter:brightness(1.12)}
 @media(max-width:1180px){.legacy-bridge{grid-template-columns:repeat(4,minmax(0,1fr))}.legacy-copy{grid-column:1/-1}}
 @media(max-width:760px){.sidebar{overflow:visible}.sidebar nav a{display:block;min-height:0}.nav-origin{display:none}.versions{display:flex;margin-top:8px;padding:7px 0 0;gap:5px;overflow-x:auto}.versions b{display:none}.versions a{flex:none;white-space:nowrap;padding:7px 9px;font-size:10px}.legacy-bridge{margin:0 10px 10px;padding:10px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.legacy-copy{grid-column:1/-1;margin-bottom:2px}.legacy-copy strong{font-size:11px}.legacy-copy span{font-size:9px}.legacy-bridge>a{min-height:42px;font-size:10px;padding:7px}.legacy-bridge>a small{font-size:8px}}
+
+/* v2.3: accessible feature parity hub and persistent mobile navigation */
+.skip-link{position:absolute;left:12px;top:-80px;background:#fff;color:#102b4e;z-index:100;padding:11px;border-radius:9px}
+.skip-link:focus{top:12px}
+.feature-hub{margin:0 clamp(12px,2vw,28px) 14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 7px 24px #1636550a}
+.feature-hub-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.feature-hub h2{font-size:18px;color:var(--navy);margin:4px 0}
+.feature-hub p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}
+.feature-hub-version{white-space:nowrap;background:#edf5ff;border:1px solid #cfe0f5;border-radius:9px;padding:9px 12px;font-size:12px;color:#2363aa;text-decoration:none;font-weight:750}
+.feature-hub-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.feature-hub-grid a{display:grid;gap:3px;align-content:center;min-height:82px;padding:12px;text-decoration:none;border:1px solid #dfE9f5;background:#f7fbff;color:var(--ink);border-radius:11px;transition:border-color .15s,background .15s}
+.feature-hub-grid a:hover,.feature-hub-grid a:focus-visible{background:#ebf5ff;border-color:#2b6cbe;outline-offset:2px}
+.feature-hub-icon{color:#2363ac;font-size:18px}
+.feature-hub-grid b{font-size:12px;line-height:1.25}
+.feature-hub-grid small{font-size:10px;color:#63809a}
+.v2-mobile-nav{display:none}
+@media(max-width:1060px){.feature-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .feature-hub{padding:12px;margin:0 10px 12px}
+ .feature-hub-head{display:block}
+ .feature-hub h2{font-size:16px}
+ .feature-hub-version{display:inline-block;margin-top:9px}
+ .feature-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .feature-hub-grid a{min-height:72px;padding:9px 6px}
+ .feature-hub-grid b{font-size:11px}
+ .feature-hub-grid small{font-size:9px}
+ .v2-mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:40;padding:7px 4px max(7px,env(safe-area-inset-bottom));gap:4px;background:#102b4ef2;box-shadow:0 -3px 18px #15294630}
+ .v2-mobile-nav a{display:grid;justify-items:center;gap:1px;text-align:center;color:#e9f4ff;text-decoration:none;font-size:21px;padding:5px 1px;border-radius:7px;min-height:48px}
+ .v2-mobile-nav a span{font-size:10px;white-space:nowrap}
+ .v2-mobile-nav a:focus-visible,.v2-mobile-nav a:hover{background:#2e6fc8}
+ main{padding-bottom:80px}
+ #dashboard,#history,#contracts,#featureHub{scroll-margin-top:12px}
+}
+@media(max-width:370px){.feature-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v2-mobile-nav a span{font-size:9px}}
