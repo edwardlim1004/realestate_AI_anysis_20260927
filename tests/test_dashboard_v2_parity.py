@@ -27,9 +27,11 @@ class ParityTest(unittest.TestCase):
     def test_all_six_legacy_features_resolve(self):
         p=Parser();p.feed(INDEX)
         old=Parser();old.feed(LEGACY)
-        for anchor in ("regional","valuation","risk","regional-map","transactions","economy"):
+        for anchor in ("regional","valuation","risk","regional-map","economy"):
             self.assertIn("../ver1/#"+anchor,p.links)
             self.assertIn(anchor,old.ids)
+        self.assertIn("#contracts",p.links)  # v2 native transaction detail
+        self.assertIn("transactions",old.ids)  # ver1 preserved too
     def test_research_links_survive(self):
         p=Parser();p.feed(INDEX)
         self.assertIn("../long-term-value/",p.links)
