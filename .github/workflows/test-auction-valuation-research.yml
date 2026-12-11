@@ -1,0 +1,22 @@
+name: Auction valuation research (offline)
+on:
+  pull_request:
+    paths:
+      - 'bossauction-lab/research/**'
+      - 'bossauction-lab/HISTORY.md'
+      - '.github/workflows/test-auction-valuation-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run valuation evidence-gate tests without external keys or network
+        working-directory: bossauction-lab/research
+        run: python -m unittest -v
