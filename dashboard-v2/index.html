@@ -7,6 +7,7 @@
 <script src="../data.js" defer></script>
 <script src="app.js?v=20261125-v2.1" defer></script>
 </head><body>
+<a href="#dashboard" class="skip-link">본문으로 바로가기</a>
 <div class="shell">
 <aside class="sidebar">
   <a class="brand" href="../">⌂ 부동산 AI 분석</a>
@@ -33,6 +34,20 @@
   <a href="../long-term-value/">5년 단지 평가 <small>평가 화면 ↗</small></a>
   <a href="../liquidity-research/">유동성 연구 <small>연구 화면 ↗</small></a>
 </section>
+<section class="feature-hub" id="featureHub" aria-labelledby="featureHubTitle">
+<div class="feature-hub-head"><div><div class="eyebrow">전체 기능 탐색 · ver1 기능 보존</div><h2 id="featureHubTitle">필요한 분석으로 바로 이동</h2><p>현재 ver2 실거래 화면과 이전 버전의 검증 중 분석 기능을 함께 이용할 수 있습니다. 이전 기능은 ver1에서 열립니다.</p></div>
+<a class="feature-hub-version" href="../ver1/">ver1 전체 화면 보기</a></div>
+<div class="feature-hub-grid">
+<a href="#history" aria-label="월별 실거래 추이 보기"><span class="feature-hub-icon">▥</span><b>실거래 추이</b><small>현재 ver2</small></a>
+<a href="#contracts" aria-label="거래 상세 검색으로 이동"><span class="feature-hub-icon">◷</span><b>거래 상세</b><small>현재 ver2</small></a>
+<a href="../ver1/#regional"><span class="feature-hub-icon">▤</span><b>지역 상대매력도</b><small>이전 ver1</small></a>
+<a href="../ver1/#valuation"><span class="feature-hub-icon">◇</span><b>아파트 가치평가</b><small>이전 ver1</small></a>
+<a href="../ver1/#risk"><span class="feature-hub-icon">⌁</span><b>하방위험 분석</b><small>이전 ver1</small></a>
+<a href="../ver1/#regional-map"><span class="feature-hub-icon">⌖</span><b>지도 탐색</b><small>이전 ver1</small></a>
+<a href="../ver1/#economy"><span class="feature-hub-icon">◉</span><b>거시지표</b><small>이전 ver1</small></a>
+<a href="../long-term-value/"><span class="feature-hub-icon">∑</span><b>5년 가치평가</b><small>별도 분석</small></a>
+<a href="../liquidity-research/"><span class="feature-hub-icon">≋</span><b>유동성 연구</b><small>별도 연구</small></a>
+</div></section>
 <section class="filters" aria-label="자료 선택"><div class="city-tabs" id="cityTabs"><button data-city="seoul" class="active">서울</button><button data-city="gyeonggi">경기</button><button data-city="daejeon">대전</button><button data-city="busan">부산</button><button data-city="daegu">대구</button><button data-city="gwangju">광주</button></div><label>시군구<select id="district"><option value="">전체 권역</option></select></label><div class="kind-tabs" id="kindTabs"><button data-kind="sale" class="active">매매</button><button data-kind="jeonse">전세</button><button data-kind="monthly">월세</button></div><label>시작월<input id="from" type="month"></label><label>종료월<input id="to" type="month"></label><button id="apply" class="apply">조회</button></section>
 <section class="summary" id="summary"></section>
 <section class="content-grid">
@@ -42,4 +57,12 @@
 <section class="card" id="contracts"><div class="card-head contract-head"><div><h2>실제 계약 상세</h2><p id="contractNote">선택 시군구의 최근 공개 내역</p></div><input type="search" id="aptSearch" placeholder="아파트명·법정동 검색"></div><div class="table-scroll contracts-scroll"><table><thead><tr><th>계약일</th><th>단지 · 주소</th><th>전용면적</th><th>층</th><th id="amountHeader">거래금액</th></tr></thead><tbody id="contractRows"><tr><td colspan="5">자료를 조회 중입니다.</td></tr></tbody></table></div></section>
 <section class="card quality" id="quality"><div class="card-head"><div><h2>데이터 범위와 검증 상태</h2><p>자료가 없는 기간은 0으로 채우지 않고 공백으로 둡니다.</p></div><span id="qualityBadge" class="badge">검증 중</span></div><div id="qualityText" class="quality-grid"></div><div class="source-note" id="sourceNote"></div></section>
 <footer>공공 실거래 원자료를 집계한 참고 화면입니다. 중위값은 거래 단지·면적 구성에 영향을 받으며 가격지수나 미래 예측값이 아닙니다. 자료 기준월과 산출방식이 다른 권역의 수치를 단순 순위로 비교하지 않습니다. <a href="../ver1/">이전 ver1.0</a> · <a href="../ver0/">ver0.0</a></footer>
-</main></div></body></html>
+</main></div>
+<nav class="v2-mobile-nav" aria-label="모바일 빠른 이동">
+<a href="#dashboard">⌂ <span>홈</span></a>
+<a href="#history">▥ <span>거래 추이</span></a>
+<a href="#contracts">◷ <span>실거래</span></a>
+<a href="../ver1/#risk">⌁ <span>위험 분석</span></a>
+<a href="../ver1/#regional-map">⌖ <span>지도</span></a>
+</nav>
+</body></html>
