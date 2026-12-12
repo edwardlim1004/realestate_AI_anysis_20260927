@@ -1,0 +1,98 @@
+name: MOLIT three districts read-only 20261213
+on:
+  push:
+    branches:
+      - 'diag/molit-scope-20261213-r1'
+    paths:
+      - '.github/workflows/molit-scope-20261213.yml'
+permissions: {}
+jobs:
+  read:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read official aggregates only
+        env:
+          MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import datetime, io, json, os, re, sys
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import unquote, urlencode
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+          from xml.etree import ElementTree as ET
+          
+          BASE = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev"
+          SCOPES = ("11110", "11200", "11215")
+          MONTH = "202612"
+          MAX_BYTES = 5_000_000
+          SUCCESS_CODES = {"00", "000", "0", "INFO-000"}
+          PAGE_SIZE = 1000
+          
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          
+          def parse(data, district):
+              if len(data) > MAX_BYTES or b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
+                  return {"state": "INVALID_XML"}
+              try:
+                  root = ET.fromstring(data)
+              except ET.ParseError:
+                  return {"state": "INVALID_XML"}
+              for node in root.iter():
+                  node.tag = node.tag.rsplit("}", 1)[-1]
+              raw = (root.findtext("./header/resultCode") or root.findtext(".//returnReasonCode") or "").strip()
+              code = raw if raw in SUCCESS_CODES or re.fullmatch(r"[0-9]{1,4}|[A-Z]{2,5}-[0-9]{3}", raw) else None
+              if code not in SUCCESS_CODES:
+                  return {"state": "API_ERROR", "api_code": code}
+              total_text = (root.findtext("./body/totalCount") or "").strip()
+              if not re.fullmatch(r"[0-9]{1,8}", total_text):
+                  return {"state": "INVALID_TOTAL", "api_code": code}
+              total = int(total_text)
+              records = root.findall("./body/items/item")
+              def matches(item):
+                  region = (item.findtext("sggCd") or "").strip()
+                  month = (item.findtext("dealMonth") or "").strip()
+                  year = (item.findtext("dealYear") or "").strip()
+                  return region == district and month in {"12"} and year == "2026"
+              left = sum(not matches(item) for item in records)
+              ok_count = len(records) == min(total, PAGE_SIZE)
+              state = "COMPLETE" if ok_count and not left and total <= PAGE_SIZE else (
+                  "PARTIAL" if ok_count and not left else ("SCOPE_MISMATCH" if left else "COUNT_MISMATCH"))
+              return {"state": state, "api_code": code, "total_count": total,
+                      "received_rows": len(records), "out_of_scope_or_missing": left}
+          
+          def main():
+              secret = os.environ.pop("MOLIT_SERVICE_KEY", "").strip()
+              if not secret:
+                  print(json.dumps({"state": "SECRET_NOT_AVAILABLE"}))
+                  return 1
+              secret = unquote(secret)
+              client = build_opener(NoRedirect)
+              bad = False
+              for district in SCOPES:
+                  query = urlencode({"serviceKey": secret, "LAWD_CD": district, "DEAL_YMD": MONTH,
+                                     "pageNo": 1, "numOfRows": PAGE_SIZE})
+                  row = {"district": district, "period": MONTH,
+                         "checked_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
+                  try:
+                      request = Request(BASE + "?" + query, headers={"Accept": "application/xml",
+                                         "User-Agent": "RealestateScopeReadOnly/1.0"}, method="GET")
+                      with client.open(request, timeout=25) as response:
+                          row["http"] = response.status
+                          row.update(parse(response.read(MAX_BYTES + 1), district))
+                  except HTTPError as error:
+                      row.update(state="HTTP_ERROR", http=error.code)
+                  except (URLError, TimeoutError, OSError):
+                      row.update(state="TRANSPORT_ERROR")
+                  except Exception:
+                      row.update(state="DIAGNOSTIC_ERROR")
+                  bad |= row.get("state") != "COMPLETE"
+                  print("MOLIT_DIAG " + json.dumps(row, separators=(",", ":")), flush=True)
+              return int(bad)
+          
+          if __name__ == "__main__":
+              sys.exit(main())
+          PY
