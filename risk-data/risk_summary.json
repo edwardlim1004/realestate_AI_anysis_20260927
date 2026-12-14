@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUTC": "2026-12-07T04:12:46+00:00",
+  "generatedAtUTC": "2026-12-14T10:40:36+00:00",
   "latestRawPeriod": "2026-Q3",
   "method": {
     "normalization": "expanding historical percentile, minimum 20 quarters",
@@ -17,7 +17,7 @@
     "KOR": {
       "name": "한국",
       "composite": {
-        "score": 43.1,
+        "score": 38.2,
         "state": "GREEN",
         "coverage": "3/4",
         "latestPeriod": "2026-Q2",
@@ -38,7 +38,7 @@
             },
             "PTR_LTA": {
               "score": 75.4,
-              "value": 107.2179,
+              "value": 107.2109,
               "sourceKey": "OECD|AHP|HPI_RPI_AVG|KOR|Q|2026-Q2",
               "period": "2026-Q2"
             }
@@ -53,20 +53,20 @@
         },
         "credit": {
           "label": "신용취약성",
-          "score": 47.4,
+          "score": 32.7,
           "status": "OK",
           "value": {
             "CREDIT_GAP_PP": {
-              "score": 15.0,
-              "value": -15.1257,
-              "sourceKey": "BIS|CREDIT_GAP|Q.KR.P.A.C|2026-Q1",
-              "period": "2026-Q1"
+              "score": 0.9,
+              "value": -22.6033,
+              "sourceKey": "BIS|CREDIT_GAP|Q.KR.P.A.C|2026-Q2",
+              "period": "2026-Q2"
             },
             "DSR_PCT": {
-              "score": 79.8,
-              "value": 11.5,
-              "sourceKey": "BIS|DSR|Q.KR.H|2026-Q1",
-              "period": "2026-Q1"
+              "score": 64.5,
+              "value": 11.0,
+              "sourceKey": "BIS|DSR|Q.KR.H|2026-Q2",
+              "period": "2026-Q2"
             }
           },
           "meaning": "신용/GDP 갭과 가계 DSR이 해당 국가 과거보다 높은지 보여줍니다.",
@@ -857,9 +857,9 @@
         },
         {
           "period": "2025-Q4",
-          "score": 42.3,
+          "score": 42.5,
           "state": "GREEN",
-          "valuation": 34.9,
+          "valuation": 35.3,
           "credit": 55.1,
           "momentum": 37.0
         },
@@ -873,10 +873,10 @@
         },
         {
           "period": "2026-Q2",
-          "score": 43.1,
+          "score": 38.2,
           "state": "GREEN",
           "valuation": 38.2,
-          "credit": 47.4,
+          "credit": 32.7,
           "momentum": 43.6
         }
       ]
@@ -884,7 +884,7 @@
     "USA": {
       "name": "미국",
       "composite": {
-        "score": 42.6,
+        "score": 46.9,
         "state": "GREEN",
         "coverage": "3/4",
         "latestPeriod": "2026-Q3",
@@ -920,20 +920,20 @@
         },
         "credit": {
           "label": "신용취약성",
-          "score": 21.6,
+          "score": 34.5,
           "status": "OK",
           "value": {
             "CREDIT_GAP_PP": {
-              "score": 23.0,
-              "value": -11.3204,
-              "sourceKey": "BIS|CREDIT_GAP|Q.US.P.A.C|2026-Q1",
-              "period": "2026-Q1"
+              "score": 31.6,
+              "value": -9.4095,
+              "sourceKey": "BIS|CREDIT_GAP|Q.US.P.A.C|2026-Q2",
+              "period": "2026-Q2"
             },
             "DSR_PCT": {
-              "score": 20.2,
-              "value": 8.0,
-              "sourceKey": "BIS|DSR|Q.US.H|2026-Q1",
-              "period": "2026-Q1"
+              "score": 37.3,
+              "value": 8.1,
+              "sourceKey": "BIS|DSR|Q.US.H|2026-Q2",
+              "period": "2026-Q2"
             }
           },
           "meaning": "신용/GDP 갭과 가계 DSR이 해당 국가 과거보다 높은지 보여줍니다.",
@@ -1619,122 +1619,122 @@
         },
         {
           "period": "2023-Q1",
-          "score": 46.8,
+          "score": 45.6,
           "state": "GREEN",
           "valuation": 90.0,
-          "credit": 28.8,
+          "credit": 25.1,
           "momentum": 21.6
         },
         {
           "period": "2023-Q2",
-          "score": 46.7,
+          "score": 47.0,
           "state": "GREEN",
           "valuation": 90.7,
-          "credit": 28.1,
+          "credit": 29.0,
           "momentum": 21.4
         },
         {
           "period": "2023-Q3",
-          "score": 49.3,
+          "score": 49.1,
           "state": "GREEN",
           "valuation": 90.8,
-          "credit": 28.9,
+          "credit": 28.2,
           "momentum": 28.3
         },
         {
           "period": "2023-Q4",
-          "score": 50.3,
-          "state": "WATCH",
+          "score": 49.5,
+          "state": "GREEN",
           "valuation": 89.9,
-          "credit": 29.1,
+          "credit": 26.6,
           "momentum": 32.0
         },
         {
           "period": "2024-Q1",
-          "score": 51.0,
+          "score": 51.5,
           "state": "WATCH",
           "valuation": 89.0,
-          "credit": 25.4,
+          "credit": 26.8,
           "momentum": 38.6
         },
         {
           "period": "2024-Q2",
-          "score": 48.2,
+          "score": 48.9,
           "state": "GREEN",
           "valuation": 89.2,
-          "credit": 25.1,
+          "credit": 27.0,
           "momentum": 30.4
         },
         {
           "period": "2024-Q3",
-          "score": 47.9,
+          "score": 45.9,
           "state": "GREEN",
           "valuation": 88.8,
-          "credit": 25.9,
+          "credit": 19.9,
           "momentum": 29.1
         },
         {
           "period": "2024-Q4",
-          "score": 46.0,
+          "score": 46.6,
           "state": "GREEN",
           "valuation": 90.7,
-          "credit": 17.4,
+          "credit": 19.4,
           "momentum": 29.8
         },
         {
           "period": "2025-Q1",
-          "score": 44.1,
+          "score": 44.6,
           "state": "GREEN",
           "valuation": 89.8,
-          "credit": 14.9,
+          "credit": 16.3,
           "momentum": 27.6
         },
         {
           "period": "2025-Q2",
-          "score": 42.1,
+          "score": 42.4,
           "state": "GREEN",
           "valuation": 87.2,
-          "credit": 16.6,
+          "credit": 17.5,
           "momentum": 22.6
         },
         {
           "period": "2025-Q3",
-          "score": 42.7,
+          "score": 43.8,
           "state": "GREEN",
           "valuation": 86.0,
-          "credit": 19.7,
+          "credit": 22.9,
           "momentum": 22.4
         },
         {
           "period": "2025-Q4",
-          "score": 42.8,
+          "score": 43.8,
           "state": "GREEN",
           "valuation": 86.1,
-          "credit": 20.9,
+          "credit": 24.1,
           "momentum": 21.3
         },
         {
           "period": "2026-Q1",
-          "score": 42.5,
+          "score": 43.8,
           "state": "GREEN",
           "valuation": 84.8,
-          "credit": 21.6,
+          "credit": 25.6,
           "momentum": 21.1
         },
         {
           "period": "2026-Q2",
-          "score": 41.6,
+          "score": 45.9,
           "state": "GREEN",
           "valuation": 84.1,
-          "credit": 21.6,
+          "credit": 34.5,
           "momentum": 19.1
         },
         {
           "period": "2026-Q3",
-          "score": 42.6,
+          "score": 46.9,
           "state": "GREEN",
           "valuation": 83.7,
-          "credit": 21.6,
+          "credit": 34.5,
           "momentum": 22.5
         }
       ]
@@ -1742,10 +1742,10 @@
     "JPN": {
       "name": "일본",
       "composite": {
-        "score": 80.1,
-        "state": "RED",
+        "score": 79.1,
+        "state": "AMBER",
         "coverage": "3/4",
-        "latestPeriod": "2026-Q1",
+        "latestPeriod": "2026-Q2",
         "meaning": "유효한 가격평가·신용·모멘텀 역사백분위의 동일가중 평균",
         "warning": "0~100은 위기 또는 폭락 확률이 아니라 해당 국가의 과거 관측치 대비 위험 백분위입니다."
       },
@@ -1757,7 +1757,7 @@
           "value": {
             "PIR_LTA": {
               "score": 74.1,
-              "value": 88.2806,
+              "value": 88.2868,
               "sourceKey": "OECD|AHP|HPI_YDH_AVG|JPN|Q|2025-Q4",
               "period": "2025-Q4"
             },
@@ -1778,20 +1778,20 @@
         },
         "credit": {
           "label": "신용취약성",
-          "score": 69.7,
+          "score": 69.6,
           "status": "OK",
           "value": {
             "CREDIT_GAP_PP": {
-              "score": 76.1,
-              "value": 5.6702,
-              "sourceKey": "BIS|CREDIT_GAP|Q.JP.P.A.C|2026-Q1",
-              "period": "2026-Q1"
+              "score": 73.7,
+              "value": 4.9925,
+              "sourceKey": "BIS|CREDIT_GAP|Q.JP.P.A.C|2026-Q2",
+              "period": "2026-Q2"
             },
             "DSR_PCT": {
-              "score": 63.3,
-              "value": 7.5,
-              "sourceKey": "BIS|DSR|Q.JP.H|2026-Q1",
-              "period": "2026-Q1"
+              "score": 65.5,
+              "value": 7.6,
+              "sourceKey": "BIS|DSR|Q.JP.H|2026-Q2",
+              "period": "2026-Q2"
             }
           },
           "meaning": "신용/GDP 갭과 가계 DSR이 해당 국가 과거보다 높은지 보여줍니다.",
@@ -1805,12 +1805,12 @@
         },
         "momentum": {
           "label": "실질가격 모멘텀",
-          "score": 84.3,
+          "score": 81.5,
           "status": "OK",
           "value": {
             "REAL_HPI_YOY": {
-              "score": 84.3,
-              "value": 2.348,
+              "score": 81.5,
+              "value": 2.2203,
               "sourceKey": "OECD|AHP|RHP|JPN|Q|2025-Q4",
               "period": "2025-Q4"
             }
@@ -2509,11 +2509,11 @@
         },
         {
           "period": "2024-Q1",
-          "score": 70.5,
+          "score": 70.1,
           "state": "AMBER",
           "valuation": 83.3,
           "credit": 71.7,
-          "momentum": 56.4
+          "momentum": 55.4
         },
         {
           "period": "2024-Q2",
@@ -2541,50 +2541,58 @@
         },
         {
           "period": "2025-Q1",
-          "score": 72.1,
+          "score": 71.7,
           "state": "AMBER",
-          "valuation": 83.0,
+          "valuation": 82.6,
           "credit": 63.9,
-          "momentum": 69.5
+          "momentum": 68.6
         },
         {
           "period": "2025-Q2",
-          "score": 69.3,
+          "score": 68.6,
           "state": "AMBER",
           "valuation": 85.0,
           "credit": 61.5,
-          "momentum": 61.3
+          "momentum": 59.4
         },
         {
           "period": "2025-Q3",
-          "score": 73.3,
+          "score": 72.7,
           "state": "AMBER",
           "valuation": 85.6,
           "credit": 63.2,
-          "momentum": 71.0
+          "momentum": 69.2
         },
         {
           "period": "2025-Q4",
-          "score": 80.1,
-          "state": "RED",
+          "score": 79.2,
+          "state": "AMBER",
           "valuation": 86.2,
           "credit": 69.9,
-          "momentum": 84.3
+          "momentum": 81.5
         },
         {
           "period": "2026-Q1",
-          "score": 80.1,
-          "state": "RED",
+          "score": 79.1,
+          "state": "AMBER",
           "valuation": 86.2,
           "credit": 69.7,
-          "momentum": 84.3
+          "momentum": 81.5
+        },
+        {
+          "period": "2026-Q2",
+          "score": 79.1,
+          "state": "AMBER",
+          "valuation": 86.2,
+          "credit": 69.6,
+          "momentum": 81.5
         }
       ]
     },
     "GBR": {
       "name": "영국",
       "composite": {
-        "score": 34.3,
+        "score": 37.9,
         "state": "GREEN",
         "coverage": "3/4",
         "latestPeriod": "2026-Q2",
@@ -2620,20 +2628,20 @@
         },
         "credit": {
           "label": "신용취약성",
-          "score": 9.8,
+          "score": 20.8,
           "status": "OK",
           "value": {
             "CREDIT_GAP_PP": {
-              "score": 15.9,
-              "value": -20.1244,
-              "sourceKey": "BIS|CREDIT_GAP|Q.GB.P.A.C|2026-Q1",
-              "period": "2026-Q1"
+              "score": 34.2,
+              "value": -16.2132,
+              "sourceKey": "BIS|CREDIT_GAP|Q.GB.P.A.C|2026-Q2",
+              "period": "2026-Q2"
             },
             "DSR_PCT": {
-              "score": 3.7,
+              "score": 7.3,
               "value": 8.8,
-              "sourceKey": "BIS|DSR|Q.GB.H|2026-Q1",
-              "period": "2026-Q1"
+              "sourceKey": "BIS|DSR|Q.GB.H|2026-Q2",
+              "period": "2026-Q2"
             }
           },
           "meaning": "신용/GDP 갭과 가계 DSR이 해당 국가 과거보다 높은지 보여줍니다.",
@@ -3319,42 +3327,42 @@
         },
         {
           "period": "2023-Q1",
-          "score": 36.1,
+          "score": 35.6,
           "state": "GREEN",
           "valuation": 93.5,
-          "credit": 7.5,
+          "credit": 6.0,
           "momentum": 7.2
         },
         {
           "period": "2023-Q2",
-          "score": 34.3,
+          "score": 33.7,
           "state": "GREEN",
           "valuation": 89.2,
-          "credit": 7.5,
+          "credit": 5.9,
           "momentum": 6.1
         },
         {
           "period": "2023-Q3",
-          "score": 34.6,
+          "score": 34.1,
           "state": "GREEN",
           "valuation": 87.4,
-          "credit": 10.4,
+          "credit": 8.9,
           "momentum": 6.1
         },
         {
           "period": "2023-Q4",
-          "score": 34.6,
+          "score": 34.1,
           "state": "GREEN",
           "valuation": 84.6,
-          "credit": 11.2,
+          "credit": 9.8,
           "momentum": 8.0
         },
         {
           "period": "2024-Q1",
-          "score": 34.7,
+          "score": 33.9,
           "state": "GREEN",
           "valuation": 76.7,
-          "credit": 13.6,
+          "credit": 11.1,
           "momentum": 13.9
         },
         {
@@ -3375,18 +3383,18 @@
         },
         {
           "period": "2024-Q4",
-          "score": 34.6,
+          "score": 35.1,
           "state": "GREEN",
           "valuation": 64.8,
-          "credit": 12.2,
+          "credit": 13.6,
           "momentum": 26.9
         },
         {
           "period": "2025-Q1",
-          "score": 37.5,
+          "score": 36.7,
           "state": "GREEN",
           "valuation": 67.5,
-          "credit": 8.8,
+          "credit": 6.5,
           "momentum": 36.2
         },
         {
@@ -3399,34 +3407,34 @@
         },
         {
           "period": "2025-Q3",
-          "score": 29.8,
+          "score": 30.1,
           "state": "GREEN",
           "valuation": 61.3,
-          "credit": 8.6,
+          "credit": 9.5,
           "momentum": 19.6
         },
         {
           "period": "2025-Q4",
-          "score": 30.3,
+          "score": 30.9,
           "state": "GREEN",
           "valuation": 59.9,
-          "credit": 11.7,
+          "credit": 13.5,
           "momentum": 19.4
         },
         {
           "period": "2026-Q1",
-          "score": 28.8,
+          "score": 31.6,
           "state": "GREEN",
           "valuation": 60.2,
-          "credit": 9.8,
+          "credit": 18.2,
           "momentum": 16.5
         },
         {
           "period": "2026-Q2",
-          "score": 34.3,
+          "score": 37.9,
           "state": "GREEN",
           "valuation": 57.5,
-          "credit": 9.8,
+          "credit": 20.8,
           "momentum": 35.5
         }
       ]
@@ -3464,10 +3472,10 @@
           "status": "WAITING_DATA",
           "value": {
             "CREDIT_GAP_PP": {
-              "score": 28.3,
-              "value": -5.1412,
-              "sourceKey": "BIS|CREDIT_GAP|Q.CN.P.A.C|2026-Q1",
-              "period": "2026-Q1"
+              "score": 14.9,
+              "value": -7.6847,
+              "sourceKey": "BIS|CREDIT_GAP|Q.CN.P.A.C|2026-Q2",
+              "period": "2026-Q2"
             },
             "DSR_PCT": null
           },
@@ -3666,7 +3674,7 @@
   },
   "update": {
     "startPeriodRequested": "2023-Q1",
-    "insertedOrRevised": 79,
+    "insertedOrRevised": 127,
     "providerWarnings": [],
     "policy": "No file rewrite when official values and generated outputs are unchanged."
   }
