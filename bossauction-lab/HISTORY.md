@@ -1,5 +1,15 @@
 # BossAuction Lab — 기능 개발·변경 이력 (HISTORY)
 
+## 2026-12-11 — 신규: ver1 신호등·5년 실거래 연계 AI 허브 연구 모듈 (Draft)
+
+- **변경 이유:** 기존 부동산 신호등 `ver1/`에서 검증 중인 지역 위험/매력도와 `long-term-value/data/` 단지 실거래 집계를 보존하면서, 경공매 개별 물건의 별도 가격·권리·비용 연구 인터페이스 구축.
+- **신규 기능:** `bossauction-lab/ai-hub/`에 모바일 화면·실거래 공개 스냅샷 읽기·단지/지번/면적구간 동일성 검증·출처/결측 체크·권리 검토·비용·20% 가격충격 연구 상한·-10/-20/-30% 스트레스·결과 JSON 저장.
+- **검증:** 새 Node.js 단위테스트와 독립 GitHub CI; 웹 브라우저 실제 실거래 연결은 아직 미검증.
+- **영향 범위:** `ver1`, `dashboard-v2`, `long-term-value`, 기존 `bossauction-lab/advanced`, main, Pages, R2/Drive/Secrets 변경 없음.
+- **한계:** 실제 온비드 물건 자동입력, 실거래 원자료 층·향·취소 검증, 권리 원문·건축물 API, 모의입찰 수익 백테스트 미연결. 법률판단/투자권유/자동입찰 불가.
+- **연관 PR:** 본 Draft PR. 실물건 조회기 PR #51 및 연구모형 PR #52는 별개.
+
+
 > **단일 누적 기록**: 옥션프로그램의 기능 추가·수정·삭제 및 주요 개발 지침 변경을 최신 날짜부터 기록합니다.  
 > 운영 기준: [docs/PROJECT_GUIDELINES.md](docs/PROJECT_GUIDELINES.md) · 코딩 에이전트 지침: [AGENTS.md](AGENTS.md)  
 > 과거 개발분의 상세 복구 기록은 [docs/RECOVERY_STATUS.md](docs/RECOVERY_STATUS.md), [README.md](README.md)에 보존되어 있습니다. 아래 이력은 확인 가능한 변경부터 기록하며, 기록되지 않은 과거 기능을 임의로 발명하지 않습니다.

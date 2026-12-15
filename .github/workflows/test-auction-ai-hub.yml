@@ -1,0 +1,26 @@
+name: Auction AI Hub Research Tests
+on:
+  pull_request:
+    paths:
+      - 'bossauction-lab/ai-hub/**'
+      - 'bossauction-lab/HISTORY.md'
+      - '.github/workflows/test-auction-ai-hub.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: JavaScript syntax validation
+        run: |
+          node --check bossauction-lab/ai-hub/engine.js
+          node --check bossauction-lab/ai-hub/app.js
+      - name: Evidence-gate unit tests with fictional data
+        working-directory: bossauction-lab
+        run: node --test ai-hub/engine.test.mjs
