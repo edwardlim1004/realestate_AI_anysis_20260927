@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUTC": "2026-12-14T10:40:36+00:00",
+  "generatedAtUTC": "2026-12-20T02:19:33+00:00",
   "latestRawPeriod": "2026-Q3",
   "method": {
     "normalization": "expanding historical percentile, minimum 20 quarters",
@@ -116,7 +116,7 @@
             "validationPassed": false,
             "passedGates": 6,
             "totalGates": 9,
-            "latestPeriod": "2026-Q2",
+            "latestPeriod": "2026-Q3",
             "summaryUrl": "risk-data/liquidity/summary.json",
             "validationUrl": "risk-data/liquidity/validation.json",
             "backtestUrl": "risk-data/liquidity/backtest.json",
@@ -3674,7 +3674,7 @@
   },
   "update": {
     "startPeriodRequested": "2023-Q1",
-    "insertedOrRevised": 127,
+    "insertedOrRevised": 0,
     "providerWarnings": [],
     "policy": "No file rewrite when official values and generated outputs are unchanged."
   }
