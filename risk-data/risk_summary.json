@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUTC": "2026-12-20T02:19:33+00:00",
+  "generatedAtUTC": "2026-12-21T01:59:34+00:00",
   "latestRawPeriod": "2026-Q3",
   "method": {
     "normalization": "expanding historical percentile, minimum 20 quarters",
@@ -1742,7 +1742,7 @@
     "JPN": {
       "name": "일본",
       "composite": {
-        "score": 79.1,
+        "score": 77.2,
         "state": "AMBER",
         "coverage": "3/4",
         "latestPeriod": "2026-Q2",
@@ -1752,20 +1752,20 @@
       "tiles": {
         "valuation": {
           "label": "가격평가",
-          "score": 86.2,
+          "score": 86.4,
           "status": "OK",
           "value": {
             "PIR_LTA": {
-              "score": 74.1,
-              "value": 88.2868,
-              "sourceKey": "OECD|AHP|HPI_YDH_AVG|JPN|Q|2025-Q4",
-              "period": "2025-Q4"
+              "score": 72.8,
+              "value": 87.7998,
+              "sourceKey": "OECD|AHP|HPI_YDH_AVG|JPN|Q|2026-Q2",
+              "period": "2026-Q2"
             },
             "PTR_LTA": {
-              "score": 98.2,
-              "value": 109.4124,
-              "sourceKey": "OECD|AHP|HPI_RPI_AVG|JPN|Q|2025-Q4",
-              "period": "2025-Q4"
+              "score": 100.0,
+              "value": 110.6559,
+              "sourceKey": "OECD|AHP|HPI_RPI_AVG|JPN|Q|2026-Q2",
+              "period": "2026-Q2"
             }
           },
           "meaning": "OECD PIR·PTR의 각 국가 자체 역사분포상 위치. 높을수록 과거보다 고평가 신호가 강합니다.",
@@ -1805,14 +1805,14 @@
         },
         "momentum": {
           "label": "실질가격 모멘텀",
-          "score": 81.5,
+          "score": 75.5,
           "status": "OK",
           "value": {
             "REAL_HPI_YOY": {
-              "score": 81.5,
-              "value": 2.2203,
-              "sourceKey": "OECD|AHP|RHP|JPN|Q|2025-Q4",
-              "period": "2025-Q4"
+              "score": 75.5,
+              "value": 1.8212,
+              "sourceKey": "OECD|AHP|RHP|JPN|Q|2026-Q2",
+              "period": "2026-Q2"
             }
           },
           "meaning": "실질 주택가격 전년동기비가 해당 국가의 과거분포에서 얼마나 높은지 나타냅니다.",
@@ -2477,11 +2477,11 @@
         },
         {
           "period": "2023-Q1",
-          "score": 73.2,
+          "score": 73.7,
           "state": "AMBER",
-          "valuation": 80.7,
+          "valuation": 81.2,
           "credit": 73.9,
-          "momentum": 64.9
+          "momentum": 66.0
         },
         {
           "period": "2023-Q2",
@@ -2493,11 +2493,11 @@
         },
         {
           "period": "2023-Q3",
-          "score": 64.3,
+          "score": 64.0,
           "state": "WATCH",
           "valuation": 83.0,
           "credit": 69.5,
-          "momentum": 40.4
+          "momentum": 39.4
         },
         {
           "period": "2023-Q4",
@@ -2509,11 +2509,11 @@
         },
         {
           "period": "2024-Q1",
-          "score": 70.1,
+          "score": 70.8,
           "state": "AMBER",
-          "valuation": 83.3,
+          "valuation": 84.2,
           "credit": 71.7,
-          "momentum": 55.4
+          "momentum": 56.4
         },
         {
           "period": "2024-Q2",
@@ -2533,27 +2533,27 @@
         },
         {
           "period": "2024-Q4",
-          "score": 68.7,
+          "score": 68.5,
           "state": "AMBER",
-          "valuation": 80.5,
+          "valuation": 80.1,
           "credit": 66.8,
           "momentum": 58.7
         },
         {
           "period": "2025-Q1",
-          "score": 71.7,
+          "score": 72.0,
           "state": "AMBER",
-          "valuation": 82.6,
+          "valuation": 83.5,
           "credit": 63.9,
           "momentum": 68.6
         },
         {
           "period": "2025-Q2",
-          "score": 68.6,
+          "score": 68.3,
           "state": "AMBER",
           "valuation": 85.0,
           "credit": 61.5,
-          "momentum": 59.4
+          "momentum": 58.5
         },
         {
           "period": "2025-Q3",
@@ -2565,27 +2565,27 @@
         },
         {
           "period": "2025-Q4",
-          "score": 79.2,
+          "score": 77.6,
           "state": "AMBER",
-          "valuation": 86.2,
+          "valuation": 85.2,
           "credit": 69.9,
-          "momentum": 81.5
+          "momentum": 77.8
         },
         {
           "period": "2026-Q1",
-          "score": 79.1,
+          "score": 71.7,
           "state": "AMBER",
-          "valuation": 86.2,
+          "valuation": 84.9,
           "credit": 69.7,
-          "momentum": 81.5
+          "momentum": 60.6
         },
         {
           "period": "2026-Q2",
-          "score": 79.1,
+          "score": 77.2,
           "state": "AMBER",
-          "valuation": 86.2,
+          "valuation": 86.4,
           "credit": 69.6,
-          "momentum": 81.5
+          "momentum": 75.5
         }
       ]
     },
@@ -2613,7 +2613,7 @@
             },
             "PTR_LTA": {
               "score": 64.9,
-              "value": 130.8651,
+              "value": 130.8678,
               "sourceKey": "OECD|AHP|HPI_RPI_AVG|GBR|Q|2026-Q2",
               "period": "2026-Q2"
             }
@@ -3674,7 +3674,7 @@
   },
   "update": {
     "startPeriodRequested": "2023-Q1",
-    "insertedOrRevised": 0,
+    "insertedOrRevised": 56,
     "providerWarnings": [],
     "policy": "No file rewrite when official values and generated outputs are unchanged."
   }
