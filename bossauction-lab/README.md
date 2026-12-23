@@ -17,9 +17,12 @@ v10~v11.4 개인 개발본의 왼쪽 세로 메뉴, 경매 검색 목록, NAVER 
 - [docs/RECOVERY_STATUS.md](docs/RECOVERY_STATUS.md) — 복원된 개인 v11.4 ZIP에 관한 검증 기록.
 - [classic/README.md](classic/README.md) — 메뉴별 지원 상태, 온라인 한계와 사용법.
 
-주의: 법원·온비드 실시간 전국 물건 API, 공식 AI 권리판단, 원본 사진의 재배포는 연결되지 않았습니다. 복구 ZIP에 포함된 외부 사이트의 HTML·사진·화면 캡처를 공개 GitHub 저장소에 올리지 않았습니다. 지도 지역별 수치는 현재 브라우저에 연결한 데이터에서만 계산합니다.
+주의: 공식 AI 권리판단과 법원경매 실시간 조회는 미연동입니다. 복구 ZIP에 포함된 외부 사이트의 HTML·사진·화면 캡처를 공개 GitHub 저장소에 올리지 않았습니다. 지도 지역별 수치는 현재 브라우저에 연결한 데이터에서만 계산합니다.
 
 ---
+
+## 경공매 후보 검토
+[후보 검토 화면](advanced/review/)에서 BossAuction 형식 CSV·JSON을 불러와 관심 조건을 확인하고, 모의 자기자금과 원문 대조 결과를 보고서로 내려받습니다. 사례 버튼은 가상 CSV를 사용합니다. 서울 중랑·송파·서초·강동구의 아파트·빌라 중 감정가 3억 원 이하를 선별하며, 방이·오금·잠실과 감정가 1억 원대 빌라를 우선 표시합니다. 공식 온비드 수집본은 Actions의 `bossauction-official-data`에서 받습니다. 아카이브의 `bossauction-review.html`을 열거나 `onbid-lots.json`을 후보 검토 화면에 입력합니다. 공매 일정과 식별자, 수집 상태, 같은 법정동의 실거래 표본을 확인할 수 있습니다.
 
 ## 최초 별도 데모 기록
 # Auction Lab v11 Pages — 개선된 GitHub Pages 웹앱

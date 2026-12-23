@@ -36,7 +36,8 @@ const MAP={
  area:["area","면적","전용면적","건물면적"],
  lat:["lat","latitude","위도"],lng:["lng","longitude","경도"],
  coordinateSource:["coordinateSource","좌표출처","location_source"],
- sourceUrl:["sourceUrl","원문링크","원문URL","source_url"]
+ sourceUrl:["sourceUrl","원문링크","원문URL","source_url"],
+ sourceStatus:["sourceStatus","status","물건상태","진행상태","상태","pbctStatCd"]
 };
 function normalizeRecord(raw,i){
  if(!raw||typeof raw!=="object"||Array.isArray(raw))throw Error(i+"번째 행이 객체가 아닙니다.");
@@ -57,7 +58,7 @@ function normalizeRecord(raw,i){
  if(inputUrl){const u=new URL(String(inputUrl));if(u.protocol!=="https:"||u.username||u.password)throw Error(id+": 원문 링크는 https만 허용합니다.");sourceUrl=u.href;}
  const failures=numeric(get("failures"))??0,area=numeric(get("area"))??null;
  if(!Number.isInteger(failures)||failures<0||failures>100||(area!==null&&(!Number.isFinite(area)||area<0)))throw Error(id+": 유찰 횟수/면적 오류");
- return {id,channel,title:text(get("title"))||id,region:text(get("region"),60),type:text(get("type"),70),location:text(get("location")),authority:text(get("authority"),80),appraisal,minimum,date,failures,area,lat,lng,coordinateSource:lat===null?null:(text(get("coordinateSource"),90)||"출처 미확인"),sourceUrl};
+ return {id,channel,title:text(get("title"))||id,region:text(get("region"),60),type:text(get("type"),70),location:text(get("location")),authority:text(get("authority"),80),appraisal,minimum,date,failures,area,lat,lng,coordinateSource:lat===null?null:(text(get("coordinateSource"),90)||"출처 미확인"),sourceUrl,sourceStatus:text(get("sourceStatus"),80)||null};
 }
 export function parseImport(source,filename="import"){
  if(typeof source!=="string"||new TextEncoder().encode(source).length>MAX_BYTES)throw Error("8MB 이하 파일을 사용하세요.");

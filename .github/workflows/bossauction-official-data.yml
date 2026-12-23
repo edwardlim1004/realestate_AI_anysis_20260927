@@ -1,0 +1,58 @@
+name: BossAuction Official Data — Read-only
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - 'api-integration/public-api-registry/**'
+      - '.github/workflows/bossauction-official-data.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bossauction-official-data-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  official-read:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'feature/public-api-approval-registry-20261210')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AUCTION_ARTIFACT_DIR: auction-artifact
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test parser and candidate review offline
+        id: tests
+        run: |
+          python -m unittest discover -s api-integration/public-api-registry -p 'test_*.py' -v
+          npm --prefix bossauction-lab test
+      - name: Verify official API access
+        env:
+          ONBID_SERVICE_KEY: ${{ secrets.ONBID_SERVICE_KEY }}
+          MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
+        run: python api-integration/public-api-registry/probe_api.py
+      - name: Collect scoped lots and comparable transactions
+        if: (success() || failure()) && steps.tests.outcome == 'success'
+        env:
+          ONBID_SERVICE_KEY: ${{ secrets.ONBID_SERVICE_KEY }}
+          MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
+        run: python api-integration/public-api-registry/collect_auction.py
+      - name: Package review screen
+        if: (success() || failure()) && hashFiles('auction-artifact/onbid-lots.json') != ''
+        run: python api-integration/public-api-registry/build_review_preview.py
+      - name: Save collection status
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bossauction-official-data
+          path: auction-artifact/
+          if-no-files-found: error
+          retention-days: 7
