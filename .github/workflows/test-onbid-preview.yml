@@ -1,0 +1,27 @@
+name: Verify Onbid Read-only Preview
+on:
+  pull_request:
+    paths:
+      - 'api-integration/onbid-preview/**'
+      - 'bossauction-lab/HISTORY.md'
+      - '.github/workflows/test-onbid-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Offline tests only - no secrets and no live API calls
+        working-directory: api-integration/onbid-preview
+        run: python -m unittest -v
+      - name: Test fixture conversion without credentials
+        working-directory: api-integration/onbid-preview
+        run: |
+          python onbid_preview.py --fixture fixture.sample.json --output /tmp/edward-onbid-preview.json
+          python -c "import json; p=json.load(open('/tmp/edward-onbid-preview.json')); assert p['count']==1 and p['lots'][0]['legal_review']=='NOT_VERIFIED'"
