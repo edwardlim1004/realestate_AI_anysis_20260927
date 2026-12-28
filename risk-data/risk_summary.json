@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAtUTC": "2026-12-21T01:59:34+00:00",
+  "generatedAtUTC": "2026-12-28T02:48:53+00:00",
   "latestRawPeriod": "2026-Q3",
   "method": {
     "normalization": "expanding historical percentile, minimum 20 quarters",
@@ -884,7 +884,7 @@
     "USA": {
       "name": "미국",
       "composite": {
-        "score": 46.9,
+        "score": 46.8,
         "state": "GREEN",
         "coverage": "3/4",
         "latestPeriod": "2026-Q3",
@@ -894,12 +894,12 @@
       "tiles": {
         "valuation": {
           "label": "가격평가",
-          "score": 83.7,
+          "score": 83.3,
           "status": "OK",
           "value": {
             "PIR_LTA": {
-              "score": 73.0,
-              "value": 109.3034,
+              "score": 72.2,
+              "value": 109.1754,
               "sourceKey": "OECD|AHP|HPI_YDH_AVG|USA|Q|2026-Q3",
               "period": "2026-Q3"
             },
@@ -952,7 +952,7 @@
           "value": {
             "REAL_HPI_YOY": {
               "score": 22.5,
-              "value": -0.9472,
+              "value": -0.9621,
               "sourceKey": "OECD|AHP|RHP|USA|Q|2026-Q3",
               "period": "2026-Q3"
             }
@@ -1731,9 +1731,9 @@
         },
         {
           "period": "2026-Q3",
-          "score": 46.9,
+          "score": 46.8,
           "state": "GREEN",
-          "valuation": 83.7,
+          "valuation": 83.3,
           "credit": 34.5,
           "momentum": 22.5
         }
@@ -1763,7 +1763,7 @@
             },
             "PTR_LTA": {
               "score": 100.0,
-              "value": 110.6559,
+              "value": 110.6459,
               "sourceKey": "OECD|AHP|HPI_RPI_AVG|JPN|Q|2026-Q2",
               "period": "2026-Q2"
             }
@@ -3674,7 +3674,7 @@
   },
   "update": {
     "startPeriodRequested": "2023-Q1",
-    "insertedOrRevised": 56,
+    "insertedOrRevised": 30,
     "providerWarnings": [],
     "policy": "No file rewrite when official values and generated outputs are unchanged."
   }
