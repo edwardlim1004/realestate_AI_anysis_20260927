@@ -1,20 +1,37 @@
 {
   "schema": 1,
-  "checked_at_utc": "2026-12-31T23:51:24.712328+00:00",
+  "checked_at_utc": "2027-01-01T07:26:24.050390+00:00",
   "configuration_sha256": "3f0308062e6f78fa926c5210593f9a32e3299945bc9a112963ccdf0f1eb06120",
   "cutoff": "202701",
   "requested": 28,
-  "checked": 0,
-  "pending": 28,
+  "checked": 2,
+  "pending": 26,
   "requests": 3,
   "unplanned_nonempty_scopes": [],
   "errors": [
     {
-      "scope": "rent/2011/41190/201101.csv.gz",
-      "error_type": "RuntimeError"
+      "scope": "rent/2024/41190/202401.csv.gz",
+      "error_type": "RemoteDisconnected"
     }
   ],
-  "probes": [],
+  "probes": [
+    {
+      "kind": "rent",
+      "district": "41190",
+      "contract_month": "201101",
+      "rows": 0,
+      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_district_codes": []
+    },
+    {
+      "kind": "rent",
+      "district": "41190",
+      "contract_month": "201606",
+      "rows": 0,
+      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_district_codes": []
+    }
+  ],
   "passed": false,
   "verification": "Representative queries immediately outside configured code periods and at historical/current endpoints; not an exhaustive query of excluded months."
 }
