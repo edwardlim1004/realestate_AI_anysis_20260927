@@ -170,11 +170,22 @@ def download_verified_source(s3,entry,destination,drive=None):
                 if local.tell()>MAX_SRC_BYTES:raise ValueError('Drive source exceeds maximum archive size')
     else:
         s3.download_file(os.environ['R2_BUCKET_NAME'],PREFIX+key,str(destination))
-    if destination.stat().st_size!=size:raise ValueError('Source size does not match manifest')
+    actual_size=destination.stat().st_size
     digest=hashlib.sha256()
     with destination.open('rb') as handle:
         for chunk in iter(lambda:handle.read(1024*1024),b''):digest.update(chunk)
-    if digest.hexdigest()!=expected:raise ValueError('Source gzip SHA256 mismatch; no upload')
+    actual_digest=digest.hexdigest()
+    backend='gdrive' if len(entry)==4 else 'r2'
+    if actual_size!=size:
+        raise ValueError(
+            f'Source size mismatch ({backend}) for {key}: '
+            f'expected={size} actual={actual_size} sha256={actual_digest}'
+        )
+    if actual_digest!=expected:
+        raise ValueError(
+            f'Source SHA256 mismatch ({backend}) for {key}: '
+            f'expected={expected} actual={actual_digest}'
+        )
 
 
 def build_year_csv(s3,entries,out,drive=None):
