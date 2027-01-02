@@ -117,7 +117,7 @@ class Collector:
             params=urlencode({'serviceKey':self.key,'LAWD_CD':gu,'DEAL_YMD':ym,'pageNo':page,'numOfRows':1000})
             # Do not log URLs containing the service key.
             try:return parse_xml(self.transport(API[kind]+'?'+params))
-            except (HTTPError,URLError,TimeoutError,ValueError,ET.ParseError) as error:
+            except (HTTPError,URLError,TimeoutError,OSError,ValueError,ET.ParseError) as error:
                 if isinstance(error,HTTPError) and error.code in (401,403,429):raise StopSafely('HTTP '+str(error.code))
                 if isinstance(error,ValueError) and 'API_CODE:' in str(error):raise StopSafely(str(error)[:100])
                 if trial==2:raise RuntimeError('request failed after retries; key suppressed') from None
